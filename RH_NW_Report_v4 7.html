@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>RH NW Ltd – CCTV Survey Report</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2A5E;--navy2:#0D1A3E;--navyL:#E8ECF5;
+  --red:#A81C2C;--redL:#FAE8EA;
+  --grey:#CDD1DC;--greyD:#6B7280;
+  --green:#1a7a3c;--amber:#FFF3CD;--amberT:#856404;
+  --ok:#D4EDDA;--okT:#155724;
+  --r:4px;
+}
+html{font-size:15px;-webkit-text-size-adjust:100%}
+body{font-family:'Trebuchet MS',Tahoma,sans-serif;background:#1a1f3a;color:#1A1A1A;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+#nav{position:sticky;top:0;z-index:200;background:var(--navy2);border-bottom:3px solid var(--red);box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#navtop{display:flex;align-items:center;padding:8px 10px;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:nowrap;min-width:0}
+.logoblk{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.logorf{display:flex;flex-shrink:0}
+.lr,.lh{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:20px;font-weight:bold;color:#fff}
+.lr{background:var(--navy);border:1.5px solid rgba(255,255,255,.2)}
+.lh{background:var(--red);border:1.5px solid rgba(255,255,255,.2)}
+.ltxt{min-width:0;overflow:hidden}
+.ltxt .co{font-size:11px;font-weight:bold;color:#fff;letter-spacing:.8px;white-space:nowrap}
+.ltxt .su{font-size:8.5px;color:var(--grey);white-space:nowrap}
+.navsp{flex:1;min-width:4px}
+.nbtn{padding:6px 10px;border-radius:var(--r);font-size:11px;font-weight:bold;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;border:none;display:flex;align-items:center;gap:4px;white-space:nowrap;font-family:inherit}
+.bsave{background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.bprint{background:var(--red);color:#fff}
+#navtabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#navtabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:9px 12px;display:flex;align-items:center;gap:5px;color:var(--grey);font-size:10.5px;font-weight:bold;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .15s}
+.tab.on{color:#fff;border-bottom-color:var(--red);background:rgba(168,28,44,.1)}
+.tab .tn{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:8.5px}
+.tab.on .tn{background:var(--red)}
+
+/* MAIN */
+#main{padding:10px;max-width:960px;margin:0 auto}
+.pg{display:none}.pg.on{display:block}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);box-shadow:0 2px 8px rgba(27,42,94,.13);margin-bottom:10px;overflow:hidden}
+.ch{background:var(--navy);color:#fff;padding:9px 13px;font-size:10.5px;font-weight:bold;letter-spacing:.7px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.ch.red{background:var(--red)}.ch.green{background:var(--green)}
+.cb{padding:12px}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:9.5px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px}
+.fg input,.fg select,.fg textarea{border:1.5px solid var(--grey);border-radius:var(--r);padding:8px 9px;font-size:13px;font-family:inherit;color:#1A1A1A;background:#fff;width:100%;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 2px rgba(27,42,94,.08)}
+.fg textarea{resize:vertical;min-height:76px;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.g1{display:grid;grid-template-columns:1fr;gap:9px}
+.gap{margin-top:9px}
+.rg{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.rg label{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:#1A1A1A}
+.rg input[type=radio]{width:16px;height:16px;accent-color:var(--navy);flex-shrink:0}
+
+/* RISK TABLE */
+.rtbl{width:100%;border-collapse:collapse;font-size:12px}
+.rtbl th{background:var(--navy);color:#fff;padding:6px 7px;text-align:left;font-size:9.5px;text-transform:uppercase}
+.rtbl td{padding:5px 7px;border:1px solid var(--grey);vertical-align:middle}
+.rtbl tr:nth-child(even) td{background:var(--navyL)}
+.rn{font-weight:bold;color:var(--navy)}.rc{color:var(--red);font-weight:bold;font-size:10.5px}
+.yn{border:1px solid var(--grey);border-radius:3px;padding:3px 5px;font-size:11.5px;background:#fff;-webkit-appearance:none}
+
+/* SURVEY GRIDS */
+.sgwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sgcard{border:2px solid var(--navy);border-radius:var(--r);overflow:hidden}
+.sgh{background:var(--navy);color:#fff;padding:6px 9px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:bold}
+.sgh input{flex:1;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:3px;color:#fff;padding:3px 6px;font-size:10.5px;font-family:inherit}
+.sgh input::placeholder{color:rgba(255,255,255,.4)}
+.sgfields{display:grid;grid-template-columns:1fr 1fr}
+.sgf{display:flex;border-right:1px solid var(--grey);border-bottom:1px solid var(--grey)}
+.sgf:nth-child(even){border-right:none}
+.sgf label{background:var(--navyL);padding:4px 5px;font-size:8.5px;font-weight:bold;color:var(--navy);text-transform:uppercase;min-width:68px;display:flex;align-items:center;border-right:1px solid var(--grey);line-height:1.2}
+.sgf input{flex:1;border:none;padding:4px 5px;font-size:10.5px;font-family:inherit;background:#fff;min-width:0}
+.sgf input:focus{outline:none;background:var(--navyL)}
+.obstbl{width:100%;border-collapse:collapse;font-size:10px}
+.obstbl th{background:var(--red);color:#fff;padding:5px 3px;text-align:left;font-size:8.5px;text-transform:uppercase}
+.obstbl td{border:1px solid var(--grey);padding:0}
+.obstbl td input{width:100%;border:none;padding:4px 3px;font-size:9.5px;background:transparent;font-family:inherit}
+.obstbl td input:focus{outline:none;background:var(--navyL)}
+.obstbl tr:nth-child(even) td{background:#F0F3FA}
+.addrow{width:100%;padding:5px;background:var(--navyL);border:none;border-top:1px dashed var(--grey);font-size:9.5px;color:var(--navy);cursor:pointer;text-align:center;font-weight:bold;font-family:inherit}
+
+/* STILLS */
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stcard{border:2px solid var(--navy);border-radius:var(--r);overflow:hidden}
+.stch{background:var(--navy);color:#fff;padding:6px 9px;font-size:10.5px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.imgzone{width:100%;aspect-ratio:4/3;background:var(--navyL);position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--grey)}
+.imgzone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.imgzone .hint{text-align:center;font-size:10px;color:var(--greyD);pointer-events:none;z-index:1;position:relative}
+.imgzone .hint .ic{font-size:20px;display:block;margin-bottom:3px}
+.imgzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.stmeta{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--grey)}
+.stmf{display:flex;border-right:1px solid var(--grey);border-bottom:1px solid var(--grey)}
+.stmf:nth-child(even){border-right:none}
+.stmf label{background:var(--navyL);padding:4px 5px;font-size:8px;font-weight:bold;color:var(--navy);text-transform:uppercase;min-width:44px;display:flex;align-items:center;border-right:1px solid var(--grey)}
+.stmf input{flex:1;border:none;padding:4px 5px;font-size:10px;font-family:inherit;background:#fff;min-width:0}
+.stmf input:focus{outline:none;background:var(--navyL)}
+.stdh{background:var(--red);color:#fff;padding:4px 9px;font-size:9.5px;font-weight:bold}
+.stcard textarea{width:100%;border:none;padding:7px 9px;font-size:10.5px;font-family:inherit;resize:vertical;min-height:60px}
+.stcard textarea:focus{outline:none;background:var(--navyL)}
+.addstill{width:100%;padding:9px;background:var(--navyL);border:1.5px dashed var(--navy);border-radius:var(--r);font-size:11.5px;color:var(--navy);cursor:pointer;text-align:center;font-weight:bold;margin-top:8px;font-family:inherit;display:block}
+
+/* RECS */
+.rectbl{width:100%;border-collapse:collapse;font-size:10.5px}
+.rectbl th{background:var(--red);color:#fff;padding:6px 5px;text-align:left;font-size:9px;text-transform:uppercase}
+.rectbl td{border:1px solid var(--grey);padding:0}
+.rectbl td input,.rectbl td select{width:100%;border:none;padding:5px 4px;font-size:10px;font-family:inherit;background:transparent;-webkit-appearance:none}
+.rectbl td input:focus,.rectbl td select:focus{outline:none;background:var(--navyL)}
+.rectbl tr:nth-child(even) td{background:var(--navyL)}
+.rectbl tr:nth-child(even) td input,.rectbl tr:nth-child(even) td select{background:transparent}
+.pkey{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pk{display:flex;align-items:flex-start;gap:7px;padding:7px 10px;border-radius:var(--r);font-size:10.5px}
+.pkl{font-weight:bold;font-size:9.5px;min-width:68px;flex-shrink:0}
+
+/* SIGS */
+.sigbox{border:1.5px solid var(--navy);border-radius:var(--r);overflow:hidden}
+.sigbh{background:var(--navy);color:#fff;padding:6px 10px;font-size:9.5px;font-weight:bold;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.sigbh button{background:var(--red);color:#fff;border:none;border-radius:3px;padding:2px 7px;font-size:9px;font-weight:bold;cursor:pointer;font-family:inherit}
+.sigarea{background:#fff;height:85px;position:relative;overflow:hidden;cursor:crosshair;touch-action:none}
+.sigarea canvas{position:absolute;inset:0;width:100%;height:100%}
+.sighint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:11px;pointer-events:none}
+
+/* MAP */
+#maptbar{background:var(--navy);border-radius:var(--r) var(--r) 0 0;padding:7px 9px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tbtn{padding:5px 8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:3px;font-size:9.5px;cursor:pointer;font-weight:bold;display:flex;align-items:center;gap:3px;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.tbtn.on{background:var(--red);border-color:var(--red)}
+.tsep{width:1px;height:18px;background:rgba(255,255,255,.18)}
+.tlbl{color:var(--grey);font-size:8.5px;text-transform:uppercase;letter-spacing:.3px}
+.lclr{width:19px;height:19px;border-radius:3px;border:2.5px solid transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lclr.on{border-color:#fff}
+#mapwrap{display:grid;grid-template-columns:160px 1fr;border:2px solid var(--navy);border-top:none;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+#palette{background:var(--navy2);border-right:2px solid var(--navy);display:flex;flex-direction:column;overflow-y:auto;max-height:540px;-webkit-overflow-scrolling:touch}
+.palh{background:var(--red);color:#fff;padding:6px 9px;font-size:9.5px;font-weight:bold;text-transform:uppercase;position:sticky;top:0;z-index:2}
+.palsec{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.palst{padding:2px 9px;font-size:7.5px;color:var(--grey);text-transform:uppercase;letter-spacing:.4px;font-weight:bold}
+.palitem{display:flex;align-items:center;gap:6px;padding:5px 9px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.palitem:active{background:rgba(255,255,255,.09);cursor:grabbing}
+.palsym{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.palinf{color:#fff}.palinf .pn{font-size:9px;font-weight:bold}.palinf .pd{font-size:7.5px;color:var(--grey)}
+#cwrap{position:relative;overflow:hidden;min-height:540px;background:linear-gradient(135deg,#1a1a2e,#16213e)}
+#mapbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#maphint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.38);pointer-events:none;z-index:1}
+#maphint .mhi{font-size:34px;margin-bottom:7px}
+#maphint p{font-size:11px;margin-bottom:3px}#maphint small{font-size:9.5px}
+#uploadbtn{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:10;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:7px 14px;font-size:10.5px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:inherit}
+#uploadinput{display:none}
+#mc{position:absolute;inset:0;z-index:5}
+#sl{position:absolute;inset:0;z-index:10;pointer-events:none}
+.msym{position:absolute;cursor:move;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:all}
+.msym.sel svg{filter:drop-shadow(0 0 4px #fff)}
+.msym .del{position:absolute;top:-7px;right:-7px;width:15px;height:15px;background:var(--red);color:#fff;border-radius:50%;font-size:10px;display:none;align-items:center;justify-content:center;cursor:pointer;font-weight:bold;border:1.5px solid #fff;z-index:3}
+.msym.sel .del{display:flex}
+.msym .rsz{position:absolute;bottom:10px;right:-5px;width:10px;height:10px;background:#fff;border:2px solid var(--navy);border-radius:50%;cursor:se-resize;z-index:3}
+.msym .slbl{background:rgba(0,0,0,.7);color:#fff;font-size:8px;padding:1px 4px;border-radius:2px;border:none;text-align:center;font-family:inherit;cursor:text;min-width:26px}
+.msym .slbl:focus{outline:1px solid #fff}
+
+/* CODES */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ccat{border:1px solid var(--grey);border-radius:var(--r);overflow:hidden}
+.ccath{padding:6px 11px;font-size:9.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;color:#fff}
+.ccath.navy{background:var(--navy)}.ccath.red{background:var(--red)}
+.csubh{display:grid;grid-template-columns:40px 1fr 1fr;background:var(--navyL);border-bottom:1px solid var(--grey)}
+.csubh span{padding:3px 6px;font-size:8px;font-weight:bold;text-transform:uppercase;color:var(--navy);border-right:1px solid var(--grey)}
+.crow{display:grid;grid-template-columns:40px 1fr 1fr;border-bottom:1px solid var(--grey)}
+.crow:last-child{border-bottom:none}.crow:nth-child(even){background:var(--navyL)}
+.cc{padding:4px 6px;font-size:9.5px;border-right:1px solid var(--grey)}.cc:last-child{border-right:none}
+.cc.code{font-weight:bold;color:var(--red);font-size:10.5px}.cc.name{font-weight:bold;color:var(--navy)}
+.gradebar{display:flex;flex-wrap:wrap;gap:7px;padding:9px 12px;background:var(--navy);border-radius:var(--r);align-items:center;margin-top:10px}
+.gi{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#fff}
+.gdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* COVER */
+.covercard{background:var(--navy2);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 8px rgba(27,42,94,.2)}
+.covertop{background:var(--navy);padding:16px;border-bottom:3px solid var(--red);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.covlogorow{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.covR{width:46px;height:46px;background:var(--navy);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:30px;font-weight:bold;color:#fff}
+.covH{width:46px;height:46px;background:var(--red);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:30px;font-weight:bold;color:#fff}
+.covlogotxt{color:#fff}
+.covlogotxt .t1{font-size:9.5px;color:var(--grey);letter-spacing:1.5px;text-transform:uppercase}
+.covlogotxt .t2{font-size:17px;font-weight:bold;letter-spacing:.8px}
+.covlogotxt .t3{font-size:8.5px;color:var(--grey)}
+.covtitlewrap{flex:1;min-width:160px}
+.covtitlewrap h1{font-family:Georgia,serif;font-size:22px;color:#fff;line-height:1.1;margin-bottom:3px}
+.covtitlewrap .csub{color:var(--red);font-size:9.5px;font-weight:bold;letter-spacing:.6px;text-transform:uppercase}
+.coverbody{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.covbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--r);overflow:hidden}
+.covbh{padding:6px 11px;font-size:9.5px;font-weight:bold;text-transform:uppercase;color:#fff}
+.covbh.r{background:var(--red)}.covbh.n{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1)}
+.covbbd{padding:10px;display:flex;flex-direction:column;gap:7px}
+.covbbd input,.covbbd textarea{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:3px;color:#fff;padding:7px 9px;font-size:12.5px;font-family:inherit;width:100%}
+.covbbd input::placeholder,.covbbd textarea::placeholder{color:rgba(255,255,255,.3)}
+.covbbd input:focus,.covbbd textarea:focus{outline:none;border-color:rgba(255,255,255,.45)}
+.covbbd textarea{min-height:54px;resize:none}
+.covimgup{width:100%;aspect-ratio:16/9;position:relative;cursor:pointer;overflow:hidden;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center}
+.covimgup img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.covimgup .ih{text-align:center;color:rgba(255,255,255,.38);font-size:10.5px;z-index:1;pointer-events:none;position:relative}
+.covimgup .ih span{font-size:20px;display:block;margin-bottom:3px}
+.covimgup input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.covfoot{background:var(--red);padding:9px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.cff{display:flex;align-items:center;gap:5px;flex:1;min-width:110px}
+.cff label{color:rgba(255,255,255,.68);font-size:8.5px;font-weight:bold;text-transform:uppercase;white-space:nowrap}
+.cff input{flex:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:3px;color:#fff;padding:5px 7px;font-size:10.5px;font-family:inherit;min-width:0}
+.cff input::placeholder{color:rgba(255,255,255,.38)}
+.cff input:focus{outline:none;border-color:rgba(255,255,255,.48)}
+
+
+/* MAP UPLOAD ZONES */
+.mapupzone{width:100%;min-height:260px;background:var(--navyL);border:2px dashed var(--navy);border-radius:var(--r);position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.mapupzone:active{background:#dde2f0}
+.mapuphint{text-align:center;color:var(--navy);font-size:13px;pointer-events:none;z-index:1;position:relative;padding:20px}
+
+/* TOAST */
+#toast{position:fixed;bottom:18px;right:14px;z-index:9999;background:var(--green);color:#fff;padding:8px 14px;border-radius:var(--r);font-size:11.5px;font-weight:bold;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+
+/* PRINT */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff!important;font-size:11px}
+  #nav{display:none!important}
+  #main{padding:0;max-width:none;margin:0}
+  #toast{display:none!important}
+
+  /* Show all pages when printing */
+  .pg{display:block!important}
+
+  /* Each tab section starts on a new page */
+  .pg{page-break-before:always}
+  #pg-cover{page-break-before:avoid}
+
+  /* Cards stay together - avoid breaking mid-card */
+  .card{
+    box-shadow:none!important;
+    border:1px solid #ccc!important;
+    page-break-inside:avoid;
+    break-inside:avoid;
+    margin-bottom:8px!important;
+  }
+
+  /* Cover page */
+  #pg-cover .covercard{page-break-inside:avoid;break-inside:avoid}
+  .covertop{background:var(--navy)!important;-webkit-print-color-adjust:exact}
+  .covfoot{background:var(--red)!important}
+
+  /* Card headers keep colour */
+  .ch{-webkit-print-color-adjust:exact!important}
+  .ch.red{background:var(--red)!important}
+  .ch.green{background:var(--green)!important}
+
+  /* Survey grids - each run on its own if needed */
+  .sgcard{page-break-inside:avoid;break-inside:avoid;border:1px solid #999!important}
+  .sgwrap{grid-template-columns:1fr 1fr;gap:8px}
+
+  /* Stills grid */
+  .stgrid{grid-template-columns:1fr 1fr}
+  .stcard{page-break-inside:avoid;break-inside:avoid}
+
+  /* Recs table - allow rows to break but not headers */
+  .rectbl thead{display:table-header-group}
+  .rectbl tr{page-break-inside:avoid;break-inside:avoid}
+
+  /* Priority key */
+  .pkey{grid-template-columns:1fr 1fr}
+  .pk{page-break-inside:avoid;break-inside:avoid}
+
+  /* Sign off - keep signatures with their labels */
+  .sigbox{page-break-inside:avoid;break-inside:avoid}
+  .sigarea{height:80px!important}
+  .sigarea canvas{width:100%!important;height:80px!important}
+
+  /* Map page - show uploaded images full width */
+  .mapupzone{min-height:200px!important;border:1px solid #ccc!important;page-break-inside:avoid;break-inside:avoid}
+
+  /* Codes page - two column grid */
+  .cgrid{grid-template-columns:1fr 1fr}
+  .ccat{page-break-inside:avoid;break-inside:avoid}
+
+  /* Hide buttons and interactive chrome */
+  .addrow,.addstill,.nbtn,button.addstill,
+  #uploadbtn,.del,.rsz,
+  [onclick="addStill()"],[onclick="addRecRow()"],
+  .sigbh button,
+  [onclick*="clearMap"]{display:none!important}
+
+  /* Make inputs look like filled text not boxes */
+  input,select,textarea{
+    border:none!important;
+    border-bottom:1px solid #ccc!important;
+    background:transparent!important;
+    padding:2px 0!important;
+  }
+  select{-webkit-appearance:none;appearance:none}
+
+  /* Risk table */
+  .rtbl td,.rtbl th{font-size:9.5px}
+  .rtbl{width:100%}
+
+  /* Gradebar */
+  .gradebar{background:var(--navy)!important;page-break-inside:avoid;break-inside:avoid}
+}
+
+/* MOBILE */
+@media(max-width:580px){
+  #main{padding:7px}
+  .g2,.g3{grid-template-columns:1fr}
+  .sgwrap,.stgrid,.cgrid,.pkey{grid-template-columns:1fr}
+  .covertop{flex-direction:column;align-items:flex-start}
+  .covtitlewrap h1{font-size:18px}
+  .coverbody{grid-template-columns:1fr}
+  .covfoot{flex-direction:column}
+  .cff{min-width:100%}
+  #mapwrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #palette{max-height:130px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+  .palsec{flex-direction:row;flex-wrap:nowrap;padding:0;border-bottom:none;border-right:1px solid rgba(255,255,255,.08)}
+  .palst{display:none}
+  .palitem{flex-direction:column;padding:5px 7px;gap:2px;min-width:54px}
+  .palinf .pd{display:none}
+  #cwrap{min-height:320px}
+  .cb{padding:9px}
+}
+@media(max-width:360px){
+  .lr,.lh{width:26px;height:26px;font-size:16px}
+  .ltxt .co{font-size:9.5px}
+  .ltxt .su{display:none}
+  .nbtn{padding:5px 7px;font-size:10px}
+}
+</style>
+<!-- PDF overlay styles -->
+<style>
+#pdfoverlay{display:none;position:fixed;inset:0;background:rgba(13,26,62,.92);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#pdfoverlay.show{display:flex}
+.pdfspin{width:44px;height:44px;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pdfmsg{color:#fff;font-size:13px;font-weight:bold;font-family:'Trebuchet MS',sans-serif}
+.pdfsub{color:rgba(255,255,255,.6);font-size:10.5px;font-family:'Trebuchet MS',sans-serif}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<nav id="nav">
+  <div id="navtop">
+    <div class="logoblk">
+      <div class="logorf"><div class="lr">R</div><div class="lh">H</div></div>
+      <div class="ltxt"><div class="co">RH NW LTD</div><div class="su">DRAINAGE SPECIALISTS</div></div>
+    </div>
+    <div class="navsp"></div>
+    <button class="nbtn bprint" onclick="exportPDF()">&#128424; Save PDF</button>
+  </div>
+  <div id="navtabs">
+    <div class="tab on" data-p="cover"><span class="tn">1</span>Cover</div>
+    <div class="tab" data-p="jc"><span class="tn">2</span>Job Card</div>
+    <div class="tab" data-p="sg"><span class="tn">3</span>Survey</div>
+    <div class="tab" data-p="st"><span class="tn">4</span>Stills</div>
+    <div class="tab" data-p="rc"><span class="tn">5</span>Recs</div>
+    <div class="tab" data-p="mp"><span class="tn">6</span>Map</div>
+    <div class="tab" data-p="cd"><span class="tn">7</span>Codes</div>
+  </div>
+</nav>
+
+<div id="main">
+
+<!-- PAGE 1 COVER -->
+<div class="pg on" id="pg-cover">
+  <div class="covercard">
+    <div class="covertop">
+      <div class="covlogorow">
+        <div class="covR">R</div><div class="covH">H</div>
+        <div class="covlogotxt"><div class="t1">Northwest</div><div class="t2">LTD</div><div class="t3">Drainage Specialists</div></div>
+      </div>
+      <div class="covtitlewrap">
+        <h1>CCTV DRAINAGE<br>SURVEY REPORT</h1>
+        
+      </div>
+    </div>
+    <div class="coverbody">
+      <div class="covbox">
+        <div class="covbh r">&#128205; Survey Address</div>
+        <div class="covbbd">
+          <input id="cv1" type="text" placeholder="Address Line 1">
+          <input id="cv2" type="text" placeholder="Address Line 2">
+          <input id="cv3" type="text" placeholder="Town / City">
+          <input id="cv4" type="text" placeholder="Post Code">
+        </div>
+      </div>
+      <div class="covbox">
+        <div class="covbh n">&#128247; Property Image</div>
+        <div class="covimgup" id="covzone">
+          <img id="covimg" style="display:none">
+          <div class="ih"><span>&#128247;</span>Tap to upload<br>property photo</div>
+          <input type="file" accept="image/*" onchange="loadImg(this,'covimg','covzone')">
+        </div>
+      </div>
+    </div>
+    <div class="covfoot">
+      <div class="cff"><label>Survey Ref</label><input id="cvref" type="text" placeholder="RH-2024-001"></div>
+      <div class="cff"><label>Date</label><input id="cvdate" type="date"></div>
+      <div class="cff"><label>Operative</label><input id="cvop" type="text" placeholder="Name"></div>
+      <div class="cff"><label>Client Ref</label><input id="cvcr" type="text" placeholder="FCH-REF"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 JOB CARD -->
+<div class="pg" id="pg-jc">
+  <div class="card"><div class="ch green">&#9989; Competence Declaration</div><div class="cb">
+    <div class="g2">
+      <div class="fg"><label>Competent to carry out this job?</label><select class="yn" id="comp" style="max-width:80px"><option>Y</option><option>N</option></select></div>
+      <div class="fg"><label>Is this an Emergency?</label><select class="yn" id="emrg" style="max-width:80px"><option>N</option><option>Y</option></select></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="ch">&#128203; Job Details</div><div class="cb">
+    <div class="g2 gap"><div class="fg"><label>Job Number</label><input id="jcjob" type="text" placeholder="JOB-001"></div><div class="fg"><label>Contract</label><input id="jccon" type="text"></div></div>
+    <div class="g2 gap"><div class="fg"><label>Engineer</label><input id="jceng" type="text"></div><div class="fg"><label>Date</label><input id="jcdat" type="date"></div></div>
+    <div class="g3 gap"><div class="fg"><label>Start Time</label><input id="jcst" type="time"></div><div class="fg"><label>Finish Time</label><input id="jcft" type="time"></div><div class="fg"><label>Job Complete?</label><select id="jccp"><option>Yes</option><option>No - ongoing</option><option>Partial</option></select></div></div>
+  </div></div>
+  <div class="card"><div class="ch">&#127968; Customer Details</div><div class="cb">
+    <div class="g2"><div class="fg"><label>Customer Name</label><input id="jccn" type="text"></div><div class="fg"><label>Contact Number</label><input id="jctel" type="tel"></div></div>
+    <div class="g1 gap"><div class="fg"><label>Address</label><input id="jcadr" type="text"></div></div>
+    <div class="g2 gap"><div class="fg"><label>Post Code</label><input id="jcpc" type="text"></div><div class="fg"><label>Site Contact</label><input id="jcsc" type="text"></div></div>
+  </div></div>
+  <div class="card"><div class="ch red">&#9888;&#65039; Risk Assessment Codes</div><div class="cb" style="padding:0;overflow-x:auto">
+    <table class="rtbl"><thead><tr><th>Risk Item</th><th>Code</th><th>Y/N</th><th>Risk Item</th><th>Code</th><th>Y/N</th></tr></thead><tbody>
+      <tr><td class="rn">Environment</td><td class="rc">RA001</td><td><select class="yn" id="raenv"><option>Y</option><option>N</option></select></td><td class="rn">Excavation</td><td class="rc">RA006</td><td><select class="yn" id="raexc"><option>Y</option><option>N</option></select></td></tr>
+      <tr><td class="rn">Rod</td><td class="rc">RA014</td><td><select class="yn" id="rarod"><option>Y</option><option>N</option></select></td><td class="rn">Services</td><td class="rc">RA005</td><td><select class="yn" id="rasvc"><option>Y</option><option>N</option></select></td></tr>
+      <tr><td class="rn">Jet</td><td class="rc">RA009</td><td><select class="yn" id="rajet"><option>Y</option><option>N</option></select></td><td class="rn">Manholes</td><td class="rc">RA002</td><td><select class="yn" id="ramh"><option>Y</option><option>N</option></select></td></tr>
+      <tr><td class="rn">CCTV</td><td class="rc">RA015</td><td><select class="yn" id="racctv"><option>Y</option><option>N</option></select></td><td class="rn">Guarding</td><td class="rc">RA001</td><td><select class="yn" id="ragrd"><option>Y</option><option>N</option></select></td></tr>
+      <tr><td class="rn">Look See</td><td class="rc">-</td><td><select class="yn" id="rals"><option>Y</option><option>N</option></select></td><td class="rn">Asbestos</td><td class="rc">RA016</td><td><select class="yn" id="raasb"><option>Y</option><option>N</option></select></td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="card"><div class="ch">&#128269; Description of Problem</div><div class="cb"><div class="fg"><label>Description</label><textarea id="jcdesc" placeholder="Describe the problem reported..."></textarea></div></div></div>
+  <div class="card"><div class="ch">&#128221; Findings</div><div class="cb"><div class="fg"><label>We arrived on site - Findings</label><textarea id="jcfind" rows="4" placeholder="We arrived on site at [time]. Upon inspection we found..."></textarea></div></div></div>
+  <div class="card"><div class="ch">&#128295; Works Completed &amp; Recommendations</div><div class="cb">
+    <div class="g2"><div class="fg"><label>Works Completed</label><textarea id="jcwork" rows="3"></textarea></div><div class="fg"><label>Recommendations / Reinstatement</label><textarea id="jcrec" rows="3"></textarea></div></div>
+    <div class="g3 gap"><div class="fg"><label>How Long?</label><input id="jchl" type="text" placeholder="e.g. 2 days"></div><div class="fg"><label>How Many Men?</label><input id="jcmen" type="text" placeholder="e.g. 2"></div><div class="fg"><label>Special Plant?</label><input id="jcplt" type="text" placeholder="e.g. Vactor unit"></div></div>
+  </div></div>
+</div>
+
+<!-- PAGE 3 SURVEY GRIDS -->
+<div class="pg" id="pg-sg">
+  <div class="card"><div class="ch">&#128208; Pipeline Survey Data - 4 Runs</div></div>
+  <div class="sgwrap" id="sgwrap"></div>
+</div>
+
+<!-- PAGE 4 STILLS -->
+<div class="pg" id="pg-st">
+  <div class="card"><div class="ch">&#128248; CCTV Still Images &amp; Defect Descriptions</div><div class="cb" style="padding-bottom:5px"><p style="font-size:10.5px;color:var(--greyD)">Upload frame captures from your CCTV footage. Fill in defect details alongside each image.</p></div></div>
+  <div class="stgrid" id="stgrid"></div>
+  <button class="addstill" onclick="addStill()">+ Add Another Still</button>
+</div>
+
+<!-- PAGE 5 RECS -->
+<div class="pg" id="pg-rc">
+  <div class="card"><div class="ch">&#128202; Survey Summary</div><div class="cb">
+    <div class="g3"><div class="fg"><label>Survey Reference</label><input id="rcref" type="text"></div><div class="fg"><label>Survey Date</label><input id="rcdat" type="date"></div><div class="fg"><label>Prepared By</label><input id="rcby" type="text"></div></div>
+    <div class="g3 gap"><div class="fg"><label>Site / Location</label><input id="rcsite" type="text"></div><div class="fg"><label>Total Length m</label><input id="rclen" type="number"></div><div class="fg"><label>Overall Grade 1-5</label><select id="rcgrd"><option value="">Select...</option><option>1 - No defects</option><option>2 - Minor</option><option>3 - Moderate</option><option>4 - Significant</option><option>5 - Critical</option></select></div></div>
+  </div></div>
+  <div class="card"><div class="ch red">&#128295; Remedial Works Schedule</div><div class="cb" style="padding:0;overflow-x:auto">
+    <table class="rectbl"><thead><tr><th>#</th><th>Run</th><th>Dist m</th><th>Code</th><th style="min-width:120px">Defect Description</th><th style="min-width:110px">Proposed Works</th><th>Priority</th><th>Target Date</th><th>Done</th></tr></thead><tbody id="rectbody"></tbody></table>
+  </div><div style="padding:7px"><button class="addstill" onclick="addRecRow()">+ Add Row</button></div></div>
+  <div class="card"><div class="ch">&#128172; Conclusions &amp; Narrative</div><div class="cb"><div class="fg"><label>Overall Assessment</label><textarea id="rcnarr" rows="5" placeholder="Professional summary of the drainage system condition..."></textarea></div></div></div>
+  <div class="card"><div class="ch">&#127919; Priority Key</div><div class="cb" style="padding-top:5px;padding-bottom:5px">
+    <div class="pkey">
+      <div class="pk" style="background:var(--redL)"><div class="pkl" style="color:var(--red)">IMMEDIATE</div><div style="font-size:10px">Action within 24-72 hrs. H&amp;S risk.</div></div>
+      <div class="pk" style="background:var(--redL)"><div class="pkl" style="color:var(--red)">HIGH</div><div style="font-size:10px">Significant defect. Within 1-3 months.</div></div>
+      <div class="pk" style="background:var(--amber)"><div class="pkl" style="color:var(--amberT)">MEDIUM</div><div style="font-size:10px">Moderate defect. Within 6 months.</div></div>
+      <div class="pk" style="background:var(--ok)"><div class="pkl" style="color:var(--okT)">LOW</div><div style="font-size:10px">Minor. Monitor at next survey.</div></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="ch">&#9997;&#65039; Sign Off &amp; Authorisation</div><div class="cb">
+    <div class="g2" style="margin-bottom:10px"><div class="fg"><label>Prepared By</label><input id="sgpre" type="text"></div><div class="fg"><label>Date</label><input id="sgprd" type="date"></div></div>
+    <div class="g2">
+      <div><div class="fg" style="margin-bottom:6px"><label>Operative Name</label><input id="sgopn" type="text"></div><div class="sigbox"><div class="sigbh">Operative Sig <button onclick="clrSig(1)">Clear</button></div><div class="sigarea" id="sa1"><canvas id="sc1"></canvas><div class="sighint">Sign here</div></div></div></div>
+      <div><div class="fg" style="margin-bottom:6px"><label>Customer Name</label><input id="sgcun" type="text"></div><div class="sigbox"><div class="sigbh">Customer Sig <button onclick="clrSig(2)">Clear</button></div><div class="sigarea" id="sa2"><canvas id="sc2"></canvas><div class="sighint">Sign here</div></div></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- PAGE 6 MAP -->
+<div class="pg" id="pg-mp">
+  <div class="card">
+    <div class="ch">&#9999;&#65039; Hand-Drawn Drainage Map</div>
+    <div class="cb">
+      <p style="font-size:10.5px;color:var(--greyD);margin-bottom:10px">Draw your house and drainage runs on paper, then upload a photo of it below.</p>
+      <div class="mapupzone" id="mapzone1" onclick="document.getElementById('mapinput1').click()">
+        <img id="mapimg1" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+        <div class="mapuphint" id="maphint1"><span style="font-size:32px;display:block;margin-bottom:8px">&#9999;&#65039;</span><strong>Tap to upload hand-drawn map</strong><br><span style="font-size:10px;color:var(--greyD)">Photo of your drawn plan</span></div>
+        <input type="file" id="mapinput1" accept="image/*" style="display:none" onchange="loadMapUpImg(this,'mapimg1','maphint1')">
+      </div>
+      <div style="margin-top:8px;text-align:right">
+        <button onclick="clearMapUpImg('mapimg1','maphint1','mapinput1')" style="background:var(--redL);color:var(--red);border:1px solid var(--red);border-radius:var(--r);padding:5px 12px;font-size:10px;font-weight:bold;cursor:pointer;font-family:inherit">&#128465; Clear</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch">&#128752;&#65039; Satellite / Aerial Image</div>
+    <div class="cb">
+      <p style="font-size:10.5px;color:var(--greyD);margin-bottom:10px">Upload a satellite image of the property from your gallery. You can draw on it first from your phone before uploading.</p>
+      <div class="mapupzone" id="mapzone2" onclick="document.getElementById('mapinput2').click()">
+        <img id="mapimg2" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+        <div class="mapuphint" id="maphint2"><span style="font-size:32px;display:block;margin-bottom:8px">&#128752;&#65039;</span><strong>Tap to upload satellite image</strong><br><span style="font-size:10px;color:var(--greyD)">Google Maps / gallery screenshot</span></div>
+        <input type="file" id="mapinput2" accept="image/*" style="display:none" onchange="loadMapUpImg(this,'mapimg2','maphint2')">
+      </div>
+      <div style="margin-top:8px;text-align:right">
+        <button onclick="clearMapUpImg('mapimg2','maphint2','mapinput2')" style="background:var(--redL);color:var(--red);border:1px solid var(--red);border-radius:var(--r);padding:5px 12px;font-size:10px;font-weight:bold;cursor:pointer;font-family:inherit">&#128465; Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7 CODES -->
+<div class="pg" id="pg-cd">
+  <div class="card"><div class="ch">&#128214; WRC Industry Standard Codes - Quick Reference</div><div class="cb" style="padding-bottom:5px"><p style="font-size:10.5px;color:var(--greyD)">Nationally recognised WRC CCTV drainage coding standard. For all personnel including council officers.</p></div></div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="gradebar">
+    <span style="font-size:10.5px;font-weight:bold;margin-right:3px">GRADE:</span>
+    <div class="gi"><div class="gdot" style="background:#fff;border:1px solid #ccc"></div>G1 No defect</div>
+    <div class="gi"><div class="gdot" style="background:#CDD1DC"></div>G2 Minor</div>
+    <div class="gi"><div class="gdot" style="background:#FFC107"></div>G3 Moderate</div>
+    <div class="gi"><div class="gdot" style="background:#FF8C00"></div>G4 Significant</div>
+    <div class="gi"><div class="gdot" style="background:#A81C2C"></div>G5 IMMEDIATE</div>
+  </div>
+</div>
+
+</div>
+<div id="toast">Saved</div>
+<div id="pdfoverlay">
+  <div class="pdfspin"></div>
+  <div class="pdfmsg">Generating PDF...</div>
+  <div class="pdfsub">This may take a few seconds</div>
+</div>
+
+<script>
+// TABS
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById('pg-'+t.dataset.p).classList.add('on');
+  });
+});
+
+// IMAGE LOADER
+function loadImg(inp,imgId,zoneId){
+  if(!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=document.getElementById(imgId);
+    img.src=e.target.result;img.style.display='block';
+    const h=document.querySelector('#'+zoneId+' .ih,.hint');
+    if(h)h.style.display='none';
+  };
+  r.readAsDataURL(inp.files[0]);
+}
+
+// SURVEY GRIDS
+function buildSG(){
+  const w=document.getElementById('sgwrap');
+  const flds=[['From MH','fr'],['To MH','to'],['Direction','di'],['Pipe Size mm','ps'],['Material','pm'],['Invert Depth m','id'],['Pre-Cleaned','pc'],['Weather','wx'],['Survey Date','dt'],['Start Time','tm'],['Operative','op'],['Equipment','eq']];
+  for(let g=1;g<=4;g++){
+    const fh=flds.map(([l,k])=>`<div class="sgf"><label>${l}</label><input type="text" id="s${g}${k}"></div>`).join('');
+    const or=Array.from({length:8},()=>`<tr>${['0.00','12:00','BR','3','Description...'].map(p=>`<td><input type="text" placeholder="${p}"></td>`).join('')}</tr>`).join('');
+    const d=document.createElement('div');d.className='sgcard';
+    d.innerHTML=`<div class="sgh"><span style="color:var(--grey);font-size:9.5px;flex-shrink:0">RUN</span><input type="text" id="s${g}run" placeholder="Run ${g} - MH0${g*2-1} to MH0${g*2}"></div><div class="sgfields">${fh}</div><div style="overflow-x:auto"><table class="obstbl"><thead><tr><th>Dist m</th><th>Clock</th><th>Code</th><th>Gr</th><th>Observation / Description</th></tr></thead><tbody id="s${g}obs">${or}</tbody></table></div><button class="addrow" onclick="addObs(${g})">+ Add row</button>`;
+    w.appendChild(d);
+  }
+}
+function addObs(g){
+  const tb=document.getElementById('s'+g+'obs'),tr=document.createElement('tr');
+  ['0.00','12:00','BR','3','Description...'].forEach(p=>{const td=document.createElement('td'),i=document.createElement('input');i.type='text';i.placeholder=p;td.appendChild(i);tr.appendChild(td);});
+  tb.appendChild(tr);
+}
+buildSG();
+
+// STILLS
+let sn=0;
+function addStill(){
+  sn++;const n=sn,g=document.getElementById('stgrid'),d=document.createElement('div');
+  d.className='stcard';
+  d.innerHTML=`<div class="stch"><span>Still ${n}</span><span style="font-size:8.5px;color:var(--grey)">Frame Capture</span></div><div class="imgzone" id="sz${n}"><img id="si${n}" style="display:none"><div class="hint"><span class="ic">&#128247;</span>Tap to upload</div><input type="file" accept="image/*" onchange="loadStill(this,${n})"></div><div class="stmeta"><div class="stmf"><label>MH Ref</label><input type="text" id="smh${n}" placeholder="MH01"></div><div class="stmf"><label>Dist m</label><input type="text" id="sdist${n}" placeholder="0.00"></div><div class="stmf"><label>Code</label><input type="text" id="scode${n}" placeholder="BR"></div><div class="stmf"><label>Grade</label><input type="text" id="sgrd${n}" placeholder="4"></div></div><div class="stdh">DEFECT DESCRIPTION</div><textarea id="sdesc${n}" placeholder="Describe the defect..."></textarea>`;
+  g.appendChild(d);
+}
+function loadStill(inp,n){
+  if(!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{document.getElementById('si'+n).src=e.target.result;document.getElementById('si'+n).style.display='block';const h=document.querySelector('#sz'+n+' .hint');if(h)h.style.display='none';};
+  r.readAsDataURL(inp.files[0]);
+}
+for(let i=0;i<6;i++)addStill();
+
+// RECS
+function addRecRow(){
+  const tb=document.getElementById('rectbody'),n=tb.rows.length+1,tr=document.createElement('tr');
+  tr.innerHTML=`<td><input type="text" value="${n}" style="width:24px;text-align:center"></td><td><input type="text" placeholder="R01"></td><td><input type="text" placeholder="0.00" style="width:44px"></td><td><input type="text" placeholder="BR" style="width:36px"></td><td><input type="text" placeholder="Defect description..."></td><td><input type="text" placeholder="Proposed works..."></td><td><select style="font-size:9.5px;padding:3px 2px;border:none;background:transparent;width:76px"><option>IMMEDIATE</option><option>HIGH</option><option selected>MEDIUM</option><option>LOW</option><option>MONITOR</option></select></td><td><input type="date" style="width:106px;font-size:9.5px"></td><td><input type="checkbox" style="width:15px;height:15px;display:block;margin:auto"></td>`;
+  tb.appendChild(tr);
+}
+for(let i=0;i<6;i++)addRecRow();
+
+// SIGS
+function initSig(n){
+  const cv=document.getElementById('sc'+n),area=document.getElementById('sa'+n);
+  function rsz(){cv.width=area.offsetWidth;cv.height=area.offsetHeight;}rsz();
+  const ctx=cv.getContext('2d');let drw=false;
+  const hint=area.querySelector('.sighint');
+  const gp=e=>{const r=cv.getBoundingClientRect(),s=e.touches?e.touches[0]:e;return{x:s.clientX-r.left,y:s.clientY-r.top};};
+  const dn=e=>{e.preventDefault();drw=true;const p=gp(e);ctx.beginPath();ctx.moveTo(p.x,p.y);if(hint)hint.style.display='none';};
+  const mv=e=>{e.preventDefault();if(!drw)return;const p=gp(e);ctx.lineTo(p.x,p.y);ctx.strokeStyle='#1B2A5E';ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke();};
+  const up=e=>{e.preventDefault();drw=false;};
+  cv.addEventListener('mousedown',dn);cv.addEventListener('mousemove',mv);cv.addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',dn,{passive:false});cv.addEventListener('touchmove',mv,{passive:false});cv.addEventListener('touchend',up,{passive:false});
+  window.addEventListener('resize',rsz);
+}
+function clrSig(n){const cv=document.getElementById('sc'+n),area=document.getElementById('sa'+n);cv.getContext('2d').clearRect(0,0,cv.width,cv.height);const h=area.querySelector('.sighint');if(h)h.style.display='flex';}
+setTimeout(()=>{initSig(1);initSig(2);},400);
+
+// MAP UPLOAD
+function loadMapUpImg(inp,imgId,hintId){
+  if(!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{const img=document.getElementById(imgId);img.src=e.target.result;img.style.display='block';document.getElementById(hintId).style.display='none';};
+  r.readAsDataURL(inp.files[0]);
+}
+function clearMapUpImg(imgId,hintId,inpId){
+  const img=document.getElementById(imgId);img.src='';img.style.display='none';
+  document.getElementById(hintId).style.display='';
+  document.getElementById(inpId).value='';
+}
+
+// CODES
+const CODES=[
+  {t:'Structural Pipe Defects',c:'red',i:[['BR','Broken Pipe','Pipe fractured - loose material present'],['RP','Radial Crack','Crack around circumference'],['LC','Longitudinal Crack','Crack along length of pipe'],['SC','Spiral Crack','Diagonal crack along pipe wall'],['MS','Missing Section','Pipe wall absent / collapsed'],['CD','Collapse','Pipe partially or fully collapsed'],['PH','Pipe Hole','Hole through pipe wall'],['FD','Fracture Distributed','Multiple cracks across wall']]},
+  {t:'Joint Defects',c:'navy',i:[['JOL','Offset - Lateral','Joints misaligned horizontally'],['JOV','Offset - Vertical','Joints misaligned vertically'],['JOR','Joint Rotation','Joint rotated out of alignment'],['JOP','Joint Open','Gap at joint >10mm'],['JM','Joint Missing','No sealing material at joint'],['JD','Joint Displaced','Sealant displaced from position']]},
+  {t:'Serviceability / Blockage',c:'red',i:[['FB','Fine Silt / Debris','Silt or fine debris at invert'],['GB','Gravel / Coarse Debris','Coarse material in pipe'],['RB','Root Ball','Dense root mass blocking bore'],['RF','Root - Fine Hair','Fine hair roots through joints'],['RM','Root - Medium','Medium roots present'],['WL','Waterline Deposit','Grease / fat at waterline'],['EN','Encrustation','Hard mineral deposits on wall'],['IN','Infiltration','Groundwater entering pipe'],['EX','Exfiltration','Sewage leaking out - pollution risk']]},
+  {t:'Connections & Features',c:'navy',i:[['LCJ','Lateral Jct','Branch connection in bore'],['LCI','Lateral Infiltrating','Lateral showing water ingress'],['LCP','Lateral Protruding','Branch protruding into bore'],['LCO','Lateral Offset','Branch connection misaligned'],['LCB','Lateral Broken','Branch connection fractured'],['IP','Intruding Pipe','Foreign pipe in bore']]},
+  {t:'Manhole / Structure',c:'red',i:[['MAS','Survey Start','Camera introduced at structure'],['MAF','Survey Finish','Survey terminated at structure'],['SBC','Step Irons Broken','Step irons damaged / missing'],['BCK','Benching Cracked','Cracking to chamber benching'],['BCM','Benching Missing','Benching partly absent'],['FRM','Frame Misaligned','Frame not correctly seated'],['CVR','Cover Defective','Cover rocks or is broken'],['COV','Corrosion','H2S corrosion to structure']]},
+  {t:'Surface Water / Misc',c:'navy',i:[['TI','Tide Mark','Evidence of surcharging'],['DD','Dip / Depression','Sag in pipe alignment'],['PD','Pipe Deformation','Pipe out of round shape'],['OBS','Obstruction','Foreign object in bore'],['PCP','Change of Profile','Pipe shape changes'],['RR','Reducer','Change of pipe diameter'],['VC','Vitrified Clay','Traditional ceramic pipe'],['uPVC','Unplasticised PVC','Rigid plastic pipe']]},
+];
+const cg=document.getElementById('cgrid');
+CODES.forEach(cat=>{
+  const d=document.createElement('div');d.className='ccat';
+  d.innerHTML=`<div class="ccath ${cat.c}">${cat.t}</div><div class="csubh"><span>Code</span><span>Name</span><span>Description</span></div>${cat.i.map(([c,n,d])=>`<div class="crow"><div class="cc code">${c}</div><div class="cc name">${n}</div><div class="cc">${d}</div></div>`).join('')}`;
+  cg.appendChild(d);
+});
+
+// PDF EXPORT
+function exportPDF(){
+  // Show loading overlay
+  const overlay=document.getElementById('pdfoverlay');
+  overlay.classList.add('show');
+
+  // Build a clean print container with all pages visible
+  const src=document.getElementById('main');
+
+  // Capture signatures as images first
+  [1,2].forEach(n=>{
+    const cv=document.getElementById('sc'+n);
+    const area=document.getElementById('sa'+n);
+    if(!cv||!area)return;
+    let img=area.querySelector('.sigprint');
+    if(!img){img=document.createElement('img');img.className='sigprint';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2';area.appendChild(img);}
+    img.src=cv.toDataURL();
+    cv.style.visibility='hidden';
+  });
+
+  // Temporarily show all pages
+  document.querySelectorAll('.pg').forEach(p=>p.style.display='block');
+
+  // Get job number for filename
+  const job=document.getElementById('jcjob')?.value||'report';
+  const addr=document.getElementById('cv1')?.value||'';
+  const fname='RH-NW-'+(addr||job).replace(/[^a-z0-9]/gi,'-').replace(/-+/g,'-').slice(0,30)+'.pdf';
+
+  const opt={
+    margin:[8,6,8,6],
+    filename:fname,
+    image:{type:'jpeg',quality:0.92},
+    html2canvas:{scale:2,useCORS:true,logging:false,letterRendering:true},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['avoid-all','css','legacy'],before:'.pg'}
+  };
+
+  html2pdf().set(opt).from(src).save().then(()=>{
+    // Restore state
+    document.querySelectorAll('.pg').forEach(p=>p.style.display='');
+    document.querySelector('.pg.on').style.display='block';
+    [1,2].forEach(n=>{
+      const cv=document.getElementById('sc'+n);
+      if(cv)cv.style.visibility='';
+      const area=document.getElementById('sa'+n);
+      const img=area?.querySelector('.sigprint');
+      if(img)img.remove();
+    });
+    overlay.classList.remove('show');
+  }).catch(()=>overlay.classList.remove('show'));
+}
+
+// SAVE
+function saveAll(){
+  try{
+    const d={};
+    document.querySelectorAll('input[type=text],input[type=date],input[type=time],input[type=tel],input[type=number],select,textarea').forEach(el=>{if(el.id)d[el.id]=el.value;});
+    document.querySelectorAll('input[type=radio]:checked').forEach(el=>{d['_r_'+el.name]=el.value;});
+    localStorage.setItem('rhnw3',JSON.stringify(d));
+    const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);
+  }catch(e){}
+}
+function loadSaved(){
+  try{
+    const raw=localStorage.getItem('rhnw3');if(!raw)return;
+    const d=JSON.parse(raw);
+    Object.entries(d).forEach(([k,v])=>{
+      if(k.startsWith('_r_')){const el=document.querySelector(`input[type=radio][name="${k.slice(3)}"][value="${v}"]`);if(el)el.checked=true;}
+      else{const el=document.getElementById(k);if(el)el.value=v;}
+    });
+  }catch(e){}
+}
+setInterval(saveAll,30000);
+loadSaved();
+</script>
+</body>
+</html>
